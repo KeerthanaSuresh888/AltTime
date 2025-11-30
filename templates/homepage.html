@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AltTime - Homepage</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root { --time-red: #800000; --dark-bg: #0d0d0d; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--dark-bg);
+  color: #fff;
+  padding-bottom: 90px;
+}
+
+/* HEADER */
+header { display:flex; justify-content:space-between; align-items:center; padding:15px; background:#111; border-bottom:2px solid var(--time-red); position:sticky; top:0; z-index:10; flex-wrap:wrap; }
+header h1 { margin:0; font-size:22px; font-weight:bold; }
+header h1 .alt { color:#fff; }
+header h1 .time { color:var(--time-red); text-shadow:0 0 4px var(--time-red); }
+
+.welcome { color:#fff; font-size:16px; }
+.logout { color:var(--time-red); text-decoration:none; font-weight:bold; margin-left:10px; }
+.logout:hover { text-decoration:underline; }
+
+.search-bar { display:flex; align-items:center; flex:1; margin-left:20px; margin-top:10px; }
+.search-bar input { flex:1; border:none; outline:none; border-radius:20px; padding:8px 12px; background:#1a1a1a; color:#fff; }
+.search-bar button { background:var(--time-red); border:none; border-radius:8px; color:#fff; padding:8px 12px; cursor:pointer; margin-left:5px; }
+
+h2 { font-size:18px; margin:20px 12px 10px; color:var(--time-red); text-shadow:0 0 4px var(--time-red); }
+.scroll-row { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(200px,1fr); overflow-x:auto; padding:0 12px; gap:12px; scroll-behavior:smooth; }
+.scroll-row::-webkit-scrollbar { display:none; }
+.box { height:180px; background:#1a1a1a; border-radius:12px; border:1px solid var(--time-red); box-shadow:0 0 6px rgba(229,9,20,0.5); display:flex; align-items:center; justify-content:center; text-align:center; padding:10px; font-weight:bold; transition:0.3s; }
+.box:hover { transform:translateY(-6px); background:#2b0a0a; box-shadow:0 0 10px rgba(229,9,20,0.7); }
+.scroll-row a { text-decoration:none; color:inherit; }
+
+.bottom-nav { position:fixed; bottom:0; left:0; width:100%; background:#111; display:flex; justify-content:space-around; align-items:center; padding:10px 0; border-top:2px solid var(--time-red); z-index:10; }
+.bottom-nav a { color:#fff; font-size:22px; text-align:center; flex:1; transition:0.3s; }
+.bottom-nav a.active { color:var(--time-red); text-shadow:0 0 4px var(--time-red); }
+.bottom-nav a:hover { color:var(--time-red); text-shadow:0 0 4px var(--time-red); }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1><span class="alt">Alt</span><span class="time">Time</span></h1>
+  <div class="welcome">
+    {% if username %}
+      Welcome, {{ username }}!
+      <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a class="logout" href="{{ url_for('login_page') }}">Login</a>
+      <a class="logout" href="{{ url_for('signup_page') }}" style="color:#fff; margin-left:10px;">Sign up</a>
+    {% endif %}
+  </div>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search stories..." />
+    <button type="button"><i class="fas fa-search"></i></button>
+  </div>
+</header>
+
+<h2>All Stories</h2>
+<div class="scroll-row">
+  {% for story in stories %}
+    <a href="{{ url_for('story_page', story_id=story['id']) }}" class="story-link">
+      <div class="box">{{ story['title'] }}</div>
+    </a>
+  {% endfor %}
+</div>
+
+<div class="bottom-nav">
+  <a href="{{ url_for('homepage') }}" class="active"><i class="fas fa-home"></i></a>
+  <a href="{{ url_for('create_page') }}"><i class="fas fa-plus-circle"></i></a>
+  <a href="{{ url_for('library_page') }}"><i class="fas fa-book-open"></i></a>
+  <a href="{{ url_for('profile_page') }}"><i class="fas fa-user"></i></a>
+</div>
+
+<!-- SEARCH SCRIPT -->
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function() {
+  const query = this.value.toLowerCase();
+  const stories = document.querySelectorAll(".story-link");
+  stories.forEach(story => {
+    const title = story.innerText.toLowerCase();
+    story.style.display = title.includes(query) ? "block" : "none";
+  });
+});
+</script>
+
+<!-- CHATBASE WIDGET SCRIPT -->
+<script>
+(function(){
+  if(!window.chatbase || window.chatbase("getState") !== "initialized"){
+    window.chatbase=(...args)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(args)};
+    window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return (...args)=>target(prop,...args)}});
+  }
+  const onLoad = function(){
+    const script=document.createElement("script");
+    script.src="https://www.chatbase.co/embed.min.js";
+    script.id="chatbase-widget";
+    script.domain="www.chatbase.co";
+    document.body.appendChild(script);
+
+    // Initialize your bot after script loads
+    script.onload = function(){
+      window.chatbase.load = window.chatbase.load || [];
+      window.chatbase.load.push({
+        botId: "5zwao7wsa4sp31k1xvlmha90d6wl3adi",
+        welcomeMessage: "Greetings, traveler! I am Alaric, the storyteller.",
+        title: "Alaric",
+        bubble: true
+      });
+    }
+  };
+  if(document.readyState === "complete"){
+    onLoad();
+  } else {
+    window.addEventListener("load", onLoad);
+  }
+})();
+</script>
+<!-- Chatbase Chatbot -->
+<script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="zYnwhaC6xxzJzI2zZi-eP";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+
+
+
+</body>
+</html>

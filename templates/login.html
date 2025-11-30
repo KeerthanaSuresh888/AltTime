@@ -1,0 +1,79 @@
+<!-- templates/login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alt Time - Login</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+    body { background:#0d0000; height:100vh; display:flex; justify-content:center; align-items:center; }
+    .auth-container { width:360px; background:#111; padding:30px; border-radius:12px; box-shadow:0 0 20px rgba(229,9,20,0.5); overflow:hidden; }
+    h1 { text-align:center; margin-bottom:15px; color:#fff; font-size:28px; }
+    h1 span { color:#e50914; text-shadow:0 0 6px rgba(229,9,20,0.8); }
+    p.tagline { text-align:center; font-size:13px; color:#bbb; margin-bottom:20px; }
+    input { width:100%; padding:10px; margin:10px 0; border-radius:6px; border:none; background:#1e1e1e; color:#fff; }
+    .password-container { position: relative; }
+    .toggle-eye {
+      position:absolute;
+      right:10px;
+      top:50%;
+      transform:translateY(-50%);
+      cursor:pointer;
+      color:#aaa; /* default grey */
+      transition: color 0.2s;
+    }
+    button { width:100%; padding:12px; margin-top:10px; border:none; border-radius:8px; background:linear-gradient(90deg,#e50914,#ff3d3d); color:#fff; font-weight:bold; cursor:pointer; }
+    button:hover { opacity:0.9; box-shadow:0 0 15px rgba(229,9,20,0.7); }
+    p.switch { font-size:12px; text-align:center; color:#aaa; margin-top:12px; }
+    p.switch a { color:#e50914; text-decoration:none; font-weight:500; }
+    ul.flash-messages { color:red; text-align:center; list-style:none; padding:0; margin-bottom:10px; }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <h1>Alt<span>Time</span></h1>
+    <p class="tagline">Explore alternate histories</p>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash-messages">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="/login">
+      <input type="text" name="username" placeholder="Enter your username" required>
+
+      <div class="password-container">
+        <input type="password" name="password" id="password" placeholder="Enter your password" required>
+        <i class="fas fa-eye toggle-eye" id="togglePassword" onclick="togglePassword('password')"></i>
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p class="switch">Don’t have an account? <a href="/signup">Sign Up</a></p>
+  </div>
+
+  <!-- Font Awesome CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+  <script>
+    function togglePassword(id) {
+      const input = document.getElementById(id);
+      const eye = document.getElementById("togglePassword");
+      if(input.type === "password") {
+        input.type = "text";
+        eye.style.color = "#e50914"; // red when visible
+      } else {
+        input.type = "password";
+        eye.style.color = "#aaa"; // grey when hidden
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AltTime - Create</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --main-red: #800000;
+  --dark-bg: #0d0d0d;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--dark-bg);
+  color: #fff;
+  padding-bottom: 90px;
+}
+
+header {
+  padding: 15px;
+  background: #111;
+  border-bottom: 2px solid var(--main-red);
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--main-red);
+  text-shadow: 0 0 4px var(--main-red);
+}
+
+.tabs {
+  display: flex;
+  margin: 20px;
+  border-bottom: 2px solid var(--main-red);
+}
+
+.tabs button {
+  flex: 1;
+  background: none;
+  border: none;
+  color: #fff;
+  padding: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.tabs button.active {
+  border-bottom: 3px solid var(--main-red);
+  color: var(--main-red);
+}
+
+.create-form {
+  margin: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.create-form input[type="text"],
+.create-form textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--main-red);
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 16px;
+}
+
+.create-form textarea {
+  min-height: 200px;
+  resize: vertical;
+}
+
+.create-form button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--main-red);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.create-form button:hover {
+  background: #a00000;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #111;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 2px solid var(--main-red);
+}
+
+.bottom-nav a {
+  color: #fff;
+  font-size: 22px;
+  text-align: center;
+  flex: 1;
+  transition: 0.3s;
+}
+
+.bottom-nav a.active {
+  color: var(--main-red);
+  text-shadow: 0 0 4px var(--main-red);
+}
+
+.bottom-nav a:hover {
+  color: var(--main-red);
+  text-shadow: 0 0 4px var(--main-red);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Create</h1>
+</header>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="active" onclick="switchTab('story')">Story</button>
+  <button onclick="switchTab('poem')">Poem</button>
+</div>
+
+<!-- FORM -->
+<form class="create-form" method="POST" action="{{ url_for('create_page') }}">
+  <input type="text" name="title" placeholder="Title" required>
+  <textarea name="content" placeholder="Write your story here..." required></textarea>
+  <input type="hidden" name="type" id="type" value="story">
+  <button type="submit">Publish</button>
+</form>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <a href="{{ url_for('homepage') }}"><i class="fas fa-home"></i></a>
+  <a href="{{ url_for('create_page') }}" class="active"><i class="fas fa-plus-circle"></i></a>
+  <a href="{{ url_for('library_page') }}"><i class="fas fa-book-open"></i></a>
+  <a href="{{ url_for('profile_page') }}"><i class="fas fa-user"></i></a>
+</div>
+
+<script>
+let currentTab = 'story';
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.getElementById('type').value = tab;
+
+  const buttons = document.querySelectorAll('.tabs button');
+  buttons.forEach(btn => btn.classList.remove('active'));
+
+  if (tab === 'story') {
+    buttons[0].classList.add('active');
+    document.querySelector('textarea').placeholder = "Write your story here...";
+  } else {
+    buttons[1].classList.add('active');
+    document.querySelector('textarea').placeholder = "Write your poem here...";
+  }
+}
+</script>
+
+</body>
+</html>

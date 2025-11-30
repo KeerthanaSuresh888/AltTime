@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ story['title'] }}</title>
+<style>
+body {
+    font-family: "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #0d0d0d;
+    color: #fff;
+}
+a { color: #e50914; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #1a1a1a;
+    border-radius: 10px;
+}
+
+h1 { color: #e50914; margin-bottom: 10px; }
+p { margin-top: 10px; line-height: 1.5; }
+.author { margin-top: 15px; font-weight: bold; color: #ccc; }
+
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    margin-right: 10px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    background: #e50914;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+    text-decoration: none;
+    text-align: center;
+}
+.btn:hover { background: #ff1a1a; }
+
+.buttons { margin-top: 15px; }
+</style>
+</head>
+<body>
+
+<a href="{{ url_for('homepage') }}">← Back to Home</a>
+
+<div class="container">
+    <h1>{{ story['title'] }}</h1>
+    <p>{{ story['content'] }}</p>
+
+    <div class="author">
+        Author: {{ story['username'] }}
+    </div>
+
+    <div class="buttons">
+    {% if not is_owner %}
+        {% if following %}
+            <a href="{{ url_for('unfollow_user', username=story['username']) }}" class="btn">Following</a>
+        {% else %}
+            <a href="{{ url_for('follow_user', username=story['username']) }}" class="btn">Follow</a>
+        {% endif %}
+    {% endif %}
+
+    {% if saved %}
+        <a href="{{ url_for('unsave_story', story_id=story['id']) }}" class="btn">Unsave</a>
+    {% else %}
+        <a href="{{ url_for('save_story', story_id=story['id']) }}" class="btn">Save</a>
+    {% endif %}
+</div>
+
+</div>
+
+</body>
+</html>

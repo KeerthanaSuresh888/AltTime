@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Profile</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ------ GENERAL ------ */
+body {
+  font-family: Arial, sans-serif;
+  background: #1a1a1a;
+  color: #fff;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ------ MAIN CONTAINER ------ */
+.profile-wrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.profile-container {
+  width: 90%;
+  max-width: 800px;
+  background: #262626;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+/* ------ PROFILE PICTURE ------ */
+.profile-pic {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  margin: 0 auto 20px;
+  border: 4px solid #800000;
+  box-shadow: 0 0 12px rgba(229,9,20,0.7);
+}
+
+/* ------ BIO ------ */
+.bio-box {
+  background: #333;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin: 10px auto 20px;
+  width: 80%;
+  color: #ddd;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.4rem;
+  border-left: 3px solid #800000;
+  border-right: 3px solid #800000;
+  box-shadow: 0 0 8px rgba(229, 9, 20, 0.4);
+}
+
+/* ------ POINTS ------ */
+.points-box {
+  background: #333;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin: 20px auto;
+  display: inline-block;
+}
+
+.points-box h3 {
+  color: #800000;
+  font-size: 1.6rem;
+  margin: 5px 0;
+}
+
+.points-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+/* ------ FOLLOWERS / FOLLOWING / PROJECTS ------ */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+}
+
+.stat-box {
+  background: #333;
+  padding: 15px 20px;
+  border-radius: 8px;
+}
+
+.stat-box h3 {
+  margin: 5px 0;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.stat-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+/* ------ MY PROJECTS SCROLL LIST ------ */
+.scroll-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(200px, 1fr);
+  overflow-x: auto;
+  gap: 12px;
+  padding: 10px 0;
+  scroll-behavior: smooth;
+}
+
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+.box {
+  height: 150px;
+  background: #333;
+  border-radius: 12px;
+  border: 1px solid #800000;
+  box-shadow: 0 0 6px rgba(229,9,20,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  text-align: center;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.box:hover {
+  transform: translateY(-6px);
+  background: #2b0a0a;
+  box-shadow: 0 0 10px rgba(229,9,20,0.7);
+}
+
+/* ------ BUTTONS ------ */
+.buttons {
+  margin-top: 20px;
+}
+
+.btn {
+  background: #800000;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  margin: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #a00000;
+}
+
+/* ------ BOTTOM NAVBAR ------ */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #111;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 2px solid #800000;
+}
+
+.bottom-nav a {
+  color: #fff;
+  font-size: 22px;
+  text-align: center;
+  flex: 1;
+  transition: 0.3s;
+}
+
+.bottom-nav a.active {
+  color: #800000;
+  text-shadow: 0 0 4px #800000;
+}
+
+.bottom-nav a:hover {
+  color: #800000;
+  text-shadow: 0 0 4px #800000;
+}
+
+h3.category-title {
+  margin: 20px 0 10px;
+  color: #800000;
+  text-shadow: 0 0 4px #800000;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+</style>
+</head>
+
+<body>
+
+<div class="profile-wrapper">
+  <div class="profile-container">
+
+    <!-- Profile Picture -->
+    <div class="profile-pic" style="background-image: url('{{ user.profile_pic }}');"></div>
+
+    <!-- Username -->
+    <h2>{{ user.username }}</h2>
+
+    <!-- BIO -->
+    {% if user.bio %}
+    <div class="bio-box">
+      <p>{{ user.bio }}</p>
+    </div>
+    {% endif %}
+
+    <!-- POINTS -->
+    <div class="points-box">
+      <h3>{{ user.points if user.points else 0 }}</h3>
+      <p>Points Earned</p>
+    </div>
+
+    <!-- FOLLOWERS / FOLLOWING / PROJECTS -->
+    <div class="stats">
+      <div class="stat-box">
+        <h3>{{ followers_count if followers_count else 0 }}</h3>
+        <p>Followers</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>{{ following_count if following_count else 0 }}</h3>
+        <p>Following</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>{{ story_count }}</h3>
+        <p>Projects</p>
+      </div>
+    </div>
+
+    <!-- PROJECTS LIST -->
+    {% if stories %}
+    <h3 class="category-title">My Projects</h3>
+    <div class="scroll-row">
+      {% for story in stories %}
+      <a href="{{ url_for('story_page', story_id=story['id']) }}">
+        <div class="box">{{ story.title }}</div>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- SETTINGS BUTTON -->
+    <div class="buttons">
+      <a href="{{ url_for('settings_page') }}" class="btn">Settings</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<div class="bottom-nav">
+  <a href="{{ url_for('homepage') }}"><i class="fas fa-home"></i></a>
+  <a href="{{ url_for('create_page') }}"><i class="fas fa-plus-circle"></i></a>
+  <a href="{{ url_for('library_page') }}"><i class="fas fa-book-open"></i></a>
+  <a href="{{ url_for('profile_page') }}" class="active"><i class="fas fa-user"></i></a>
+</div>
+
+</body>
+</html>

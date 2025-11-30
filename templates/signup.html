@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alt Time - Signup</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", sans-serif; }
+    body { background:#0d0000; height:100vh; display:flex; justify-content:center; align-items:center; }
+    .auth-container { width:360px; background:#111; padding:30px; border-radius:12px; box-shadow:0 0 20px rgba(229,9,20,0.5); overflow:hidden; }
+    h1 { text-align:center; margin-bottom:15px; color:#fff; font-size:28px; }
+    h1 span { color:#e50914; text-shadow:0 0 6px rgba(229,9,20,0.8); }
+    p.tagline { text-align:center; font-size:13px; color:#bbb; margin-bottom:20px; }
+    input { width:100%; padding:10px; margin:10px 0; border-radius:6px; border:none; background:#1e1e1e; color:#fff; }
+    button { width:100%; padding:12px; margin-top:10px; border:none; border-radius:8px; background:linear-gradient(90deg,#e50914,#ff3d3d); color:#fff; font-weight:bold; cursor:pointer; }
+    button:hover { opacity:0.9; box-shadow:0 0 15px rgba(229,9,20,0.7); }
+    p.switch { font-size:12px; text-align:center; color:#aaa; margin-top:12px; }
+    p.switch a { color:#e50914; text-decoration:none; font-weight:500; }
+    ul.flash-messages { color:red; text-align:center; list-style:none; padding:0; margin-bottom:10px; }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <h1>Alt<span>Time</span></h1>
+    <p class="tagline">Explore alternate histories</p>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash-messages">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('register') }}">
+      <input type="text" name="fullname" placeholder="Full Name" required>
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+      <button type="submit">Sign Up</button>
+    </form>
+    <p class="switch">Already have an account? <a href="{{ url_for('login_page') }}">Login</a></p>
+  </div>
+</body>
+</html>

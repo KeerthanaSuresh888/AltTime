@@ -1,0 +1,154 @@
+<!-- library.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AltTime - Library</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --main-red: #800000;
+      --dark-bg: #0d0d0d;
+      --light-gray: #bbb;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--dark-bg);
+      color: #fff;
+      padding-bottom: 70px;
+    }
+
+    /* HEADER */
+    header {
+      padding: 15px;
+      background: #111;
+      border-bottom: 2px solid var(--main-red);
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--main-red);
+      text-shadow: 0 0 4px var(--main-red);
+    }
+
+    /* SECTION */
+    .section {
+      margin: 20px;
+    }
+
+    .section h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: var(--main-red);
+      text-shadow: 0 0 4px var(--main-red);
+    }
+
+    .empty-message {
+      font-size: 16px;
+      color: var(--light-gray);
+      padding: 40px 0;
+      text-align: center;
+      opacity: 0.8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 15px;
+    }
+
+    .item {
+      background: #1a1a1a;
+      border: 1px solid var(--main-red);
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      transition: 0.3s;
+      cursor: pointer;
+      word-wrap: break-word;
+    }
+
+    .item:hover {
+      background: #2b0a0a;
+      transform: translateY(-5px);
+      box-shadow: 0 0 10px rgba(128, 0, 0, 0.7);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #111;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 0;
+      border-top: 2px solid var(--main-red);
+    }
+
+    .bottom-nav a {
+      color: #fff;
+      font-size: 22px;
+      text-align: center;
+      flex: 1;
+      transition: 0.3s;
+    }
+
+    .bottom-nav a.active {
+      color: var(--main-red);
+      text-shadow: 0 0 4px var(--main-red);
+    }
+
+    .bottom-nav a:hover {
+      color: var(--main-red);
+      text-shadow: 0 0 4px var(--main-red);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>My Library</h1>
+  </header>
+
+  <!-- LIBRARY SECTION -->
+  <div class="section">
+    <h2>Saved Stories</h2>
+
+    {% if stories|length == 0 %}
+      <div class="empty-message">
+        📚 Your library is empty.<br>
+        Start reading and save stories you love!
+      </div>
+    {% else %}
+      <div class="grid">
+        {% for story in stories %}
+          <a href="{{ url_for('story_page', story_id=story.id) }}" style="text-decoration:none; color:white;">
+            <div class="item">
+              {{ story.title }}
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <div class="bottom-nav">
+    <a href="{{ url_for('homepage') }}"><i class="fas fa-home"></i></a>
+    <a href="{{ url_for('create_page') }}"><i class="fas fa-plus-circle"></i></a>
+    <a href="{{ url_for('library_page') }}" class="active"><i class="fas fa-book-open"></i></a>
+    <a href="{{ url_for('profile_page') }}"><i class="fas fa-user"></i></a>
+  </div>
+
+</body>
+</html>
